@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day & Night Toggle (Safari + Chrome Fixed)</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: -webkit-linear-gradient(top, #87CEEB, #FFD700); /* Safari Fix */
+            background: linear-gradient(to bottom, #87CEEB, #FFD700);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.7s ease-in-out;
+            position: relative;
+        }
+        .sky-object {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 255, 0, 0.8);
+            background: yellow;
+            opacity: 1;
+            transition: background 0.7s, box-shadow 0.7s;
+        }
+        .toggle-button {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #ffcc00;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s, transform 0.2s;
+            outline: none;
+        }
+        .toggle-button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="sky-object" id="skyObject"></div>
+    <button class="toggle-button" id="toggleBtn">Switch to Night</button>
+    
+    <script>
+        let isDay = true;
+        const skyObject = document.getElementById("skyObject");
+        const toggleBtn = document.getElementById("toggleBtn");
+
+        function toggleDayNight() {
+            if (isDay) {
+                document.body.style.background = "-webkit-linear-gradient(top, #2C3E50, #000000)"; // Safari
+                document.body.style.background = "linear-gradient(to bottom, #2C3E50, #000000)";
+                skyObject.style.background = "white";
+                skyObject.style.boxShadow = "0 0 50px rgba(255, 255, 255, 0.8)";
+                toggleBtn.textContent = "Switch to Day";
+            } else {
+                document.body.style.background = "-webkit-linear-gradient(top, #87CEEB, #FFD700)"; // Safari
+                document.body.style.background = "linear-gradient(to bottom, #87CEEB, #FFD700)";
+                skyObject.style.background = "yellow";
+                skyObject.style.boxShadow = "0 0 50px rgba(255, 255, 0, 0.8)";
+                toggleBtn.textContent = "Switch to Night";
+            }
+            isDay = !isDay;
+        }
+
+        toggleBtn.addEventListener("click", toggleDayNight);
+    </script>
+</body>
+</html>
